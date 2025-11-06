@@ -1,0 +1,8 @@
+{
+    "require": {
+        "illuminate/http": "^12.37",
+        "spatie/pdf-to-text": "^1.54",
+        "smalot/pdfparser": "^2.12",
+        "guzzlehttp/guzzle": "^7.10"
+    }
+}

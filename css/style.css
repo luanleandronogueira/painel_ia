@@ -1,0 +1,176 @@
+/* ======== BASE ======== */
+body {
+  background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%);
+  font-family: "Poppins", sans-serif;
+  color: #333;
+  min-height: 100vh;
+  padding-top: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ======== CONTAINER PRINCIPAL ======== */
+.container {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  padding: 40px;
+  width: 90%;
+  max-width: 850px;
+  transition: all 0.4s ease;
+}
+
+.container:hover {
+  box-shadow: 0 12px 30px rgba(0, 153, 255, 0.15);
+}
+
+/* ======== TÍTULOS E LABELS ======== */
+h4 {
+  text-align: center;
+  font-weight: 600;
+  color: #007bff;
+  text-shadow: 0 0 10px rgba(0, 153, 255, 0.3);
+}
+
+label {
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+/* ======== INPUTS E TEXTAREAS ======== */
+input[type="text"],
+textarea,
+input[type="file"] {
+  background: #f9fcff;
+  border: 1px solid #cde3ff;
+  border-radius: 8px;
+  color: #333;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 1px 3px rgba(0, 153, 255, 0.1);
+}
+
+input[type="text"]:focus,
+textarea:focus,
+input[type="file"]:focus {
+  border: 1px solid #007bff;
+  box-shadow: 0 0 8px rgba(0, 153, 255, 0.3);
+  outline: none;
+}
+
+/* ======== BOTÃO ======== */
+#botao {
+  background: linear-gradient(90deg, #00bfff, #007bff);
+  border: none;
+  font-weight: 600;
+  color: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 191, 255, 0.3);
+}
+
+#botao:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #00c6ff, #0088ff);
+  box-shadow: 0 0 25px rgba(0, 191, 255, 0.6);
+}
+
+/* ======== EFEITO DE LOADER ======== */
+#loading {
+  text-align: center;
+  color: #007bff;
+  margin-top: 30px;
+  animation: pulsarTexto 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulsarTexto {
+  0% { text-shadow: 0 0 5px #00bfff; }
+  100% { text-shadow: 0 0 15px #0090ff; }
+}
+
+.magic-loader {
+  width: 65px;
+  height: 65px;
+  border: 5px solid rgba(0, 123, 255, 0.15);
+  border-top-color: #007bff;
+  border-radius: 50%;
+  margin: 10px auto;
+  animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ======== RESULTADO ======== */
+#resultado {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f9ff 100%);
+  border-radius: 14px;
+  padding: 30px;
+  margin-top: 40px;
+  box-shadow: 0 0 20px rgba(0, 153, 255, 0.1);
+  opacity: 0;
+  transform: translateY(40px);
+  animation: surgirResultado 1s forwards ease-out;
+}
+
+@keyframes surgirResultado {
+  0% { opacity: 0; transform: translateY(40px); filter: blur(5px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* Campos em cascata */
+#resultado div.mb-3 {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cascataCampos 0.6s forwards ease-out;
+}
+#resultado div.mb-3:nth-child(1) { animation-delay: 0.2s; }
+#resultado div.mb-3:nth-child(2) { animation-delay: 0.4s; }
+#resultado div.mb-3:nth-child(3) { animation-delay: 0.6s; }
+#resultado div.mb-3:nth-child(4) { animation-delay: 0.8s; }
+
+@keyframes cascataCampos {
+  0% { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* ======== DETALHES E BRILHOS ======== */
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+#resultado input,
+#resultado textarea {
+  border: 1px solid #cde3ff;
+  transition: all 0.2s ease;
+}
+
+#resultado input:focus,
+#resultado textarea:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.25);
+}
+
+/* Pequeno brilho quando o resultado aparece */
+#resultado::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle, rgba(0,191,255,0.1) 0%, transparent 70%);
+  opacity: 0;
+  animation: brilhoAparecer 2s ease-out forwards;
+}
+
+@keyframes brilhoAparecer {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
